@@ -5,7 +5,7 @@ Helps animal shelters decide which past donors to write to first when there is o
 **Demo data is made up.** No real donor, animal or payment appears in the demo.
 
 ## Try it
-Live demo link to follow. To run it yourself, open `web/index.html` through any static web server, for example:
+[Open the live demo](https://shubhamjoshi.dev/pawback/), or run it yourself: open `web/index.html` through any static web server, for example:
 
     python3 -m http.server 8791 --bind 127.0.0.1 --directory web
 
