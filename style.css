@@ -1,0 +1,36 @@
+:root { --ink:#1d2b2a; --soft:#566664; --line:#cfd9d6; --bg:#f6f8f7; --card:#fff; --main:#0b5d56; --tint:#e2efec; --warn:#8a3b12; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+header { display:flex; flex-wrap:wrap; gap:4px 24px; align-items:baseline; justify-content:space-between; padding:16px 24px; background:var(--card); border-bottom:1px solid var(--line); }
+header p { margin:0; } .brand { font-weight:750; font-size:21px; color:var(--main); } .demo { color:var(--warn); font-size:15px; }
+main { max-width:1080px; margin:0 auto; padding:32px 24px 64px; }
+section { margin-bottom:40px; }
+h1 { font-size:34px; line-height:1.15; margin:0 0 12px; max-width:22ch; text-wrap:balance; } h2 { font-size:21px; margin:0 0 12px; }
+p { max-width:68ch; margin:0 0 12px; } .quiet { color:var(--soft); font-size:15px; }
+.row,.controls { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0; } .controls { gap:20px; }
+.controls label { display:grid; gap:4px; font-size:15px; color:var(--soft); }
+button,.button,input,select,textarea { font:inherit; color:inherit; border:1px solid #81918e; border-radius:8px; background:var(--card); padding:9px 14px; }
+button,.button { cursor:pointer; } button:hover,.button:hover { background:var(--tint); }
+.button input { position:absolute; opacity:0; width:1px; height:1px; padding:0; }
+.primary { background:var(--main); border-color:var(--main); color:#fff; } .primary:hover { background:#084640; }
+:focus-visible,.button:focus-within { outline:3px solid #e0a13a; outline-offset:2px; }
+button:disabled { opacity:.55; cursor:default; }
+#error:empty { display:none; } #error { color:var(--warn); font-weight:600; }
+.split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:32px; align-items:start; }
+#list { list-style:none; margin:0 0 16px; padding:0; border-top:1px solid var(--line); }
+#list button { display:grid; grid-template-columns:32px 1fr auto; width:100%; text-align:left; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; padding:11px 8px; }
+#list button[aria-current=true] { background:var(--tint); } #list small { grid-column:2/4; color:var(--soft); font-size:15px; }
+.tag { font-size:14px; color:var(--soft); }
+#detail,#give { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px; } #detail { position:sticky; top:16px; }
+textarea { width:100%; min-height:340px; resize:vertical; line-height:1.5; }
+details { margin-top:16px; } #held { padding-left:20px; color:var(--soft); }
+.bar { height:10px; border-radius:5px; background:var(--tint); overflow:hidden; margin:6px 0 12px; } .bar i { display:block; height:100%; background:var(--main); }
+.ledger { border-collapse:collapse; width:100%; max-width:520px; } .ledger td { padding:7px 0; border-bottom:1px solid var(--line); } .ledger td:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+.check { display:flex; gap:10px; align-items:baseline; max-width:68ch; margin-bottom:12px; } .check input { flex:none; }
+.compare { border-collapse:collapse; width:100%; max-width:560px; margin:0 0 12px; } .compare th,.compare td { padding:7px 8px 7px 0; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; } .compare th { font-weight:600; font-size:15px; } .compare :first-child { text-align:left; }
+#thankList { list-style:none; margin:0 0 16px; padding:0; border-top:1px solid var(--line); } #thankList li { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line); } #thankList small { display:block; color:var(--soft); font-size:15px; }
+#news { min-height:84px; } .preview { white-space:pre-wrap; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; }
+#card { display:block; width:100%; max-width:360px; height:auto; border:1px solid var(--line); border-radius:8px; margin-bottom:12px; }
+#replayBody { margin-top:16px; }
+@media (max-width:760px) { .split { grid-template-columns:minmax(0,1fr); } #detail { position:static; } h1 { font-size:28px; } main { padding:24px 16px 48px; } header { padding:12px 16px; } }
