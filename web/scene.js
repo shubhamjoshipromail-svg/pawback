@@ -23,8 +23,8 @@
     const catW = wide ? 178 : 112, catX = W * (wide ? .73 : .66); spots = [];
     const cw = wide ? 30 : 25, ch = wide ? 36 : 31, ww = wide ? 17 : 15, wh = wide ? 22 : 19;
     for (let x = -14, n = 0; x < W; n++) {
-      const cols = 3 + Math.floor(r() * 3), w = cols * cw + 22, mid = Math.min(1, Math.max(0, (x + w / 2) / W)), top = wide ? .2 + .36 * Math.max(0, mid - .36) / .64 : .4;
-      const h = Math.max(ch * 2, H * (top + r() * (wide ? .13 : .22))), rows = Math.floor((h - 20) / ch), y = ground - rows * ch - 20, tone = ["#1a2c4e", "#1f3560", "#172746"][n % 3];
+      const cols = 3 + Math.floor(r() * 3), w = cols * cw + 22, mid = Math.min(1, Math.max(0, (x + w / 2) / W)), top = wide ? .1 + .46 * Math.max(0, mid - .4) / .6 : .4;
+      const h = Math.max(ch * 2, H * (top + r() * (wide ? .1 : .22))), rows = Math.floor((h - 20) / ch), y = ground - rows * ch - 20, tone = ["#1a2c4e", "#1f3560", "#172746"][n % 3];
       const g = el("g", {});
       if (n % 3 === 0) g.append(el("path", { d: `M${x - 5} ${y}L${x + w / 2} ${y - 26}L${x + w + 5} ${y}Z`, fill: "#7c3f45" }));                                    // tiled roof
       else if (n % 3 === 1) g.append(el("path", { d: `M${x + 16} ${y}v-9h5v-15h24v15h5v9z`, fill: tone }), el("path", { d: `M${x + w - 24} ${y}v-34M${x + w - 34} ${y - 26}h20M${x + w - 31} ${y - 18}h14`, stroke: tone, "stroke-width": 2.5 })); // tank, aerial
