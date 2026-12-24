@@ -93,7 +93,7 @@ Donors pay. The shelter's message would carry the shelter's own payment link, so
 
 ## Links and credits
 
-- [Live demo](https://shubhamjoshipromail-svg.github.io/pawback/). [Code](https://github.com/shubhamjoshipromail-svg/pawback). Notebook and video: to follow.
+- [Code](https://github.com/shubhamjoshipromail-svg/pawback). Live demo, notebook and video: to follow.
 - Data: Parsa, I. and Howes, K. (1998). KDD Cup 1998 Data. UCI KDD Archive, doi 10.24432/C5401H, listed CC BY 4.0.
 - Hosting limits: [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), [Cloudflare Pages](https://developers.cloudflare.com/pages/functions/pricing/). Transfer fee: [Billplz blog, December 2026](https://main.billplz.com/blog/insights/billplz-vs-hitpay-malaysia).
 - AI tools helped write the code and this text.
