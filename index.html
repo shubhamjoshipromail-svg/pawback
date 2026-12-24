@@ -3,94 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Helps animal shelters decide which past donors to write to first.">
+<meta name="theme-color" content="#0f1a33">
 <title>PawBack: bring past donors back</title>
+<link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <p class="brand">PawBack</p>
-  <p class="demo">Demo. Animals, donors and payments here are made up.</p>
-</header>
-<main>
-  <section id="intro">
-    <h1>Which past donors should you write to first?</h1>
-    <p>Add your list of past gifts. PawBack puts the people most worth a personal message at the top and drafts each one.</p>
+<header class="hero" id="intro">
+  <div class="top"><p class="brand">PawBack</p><p class="demo">Demo. Animals, donors and payments are made up.</p></div>
+  <div class="copy">
+    <h1>You can write to <output id="dialN" for="dial">10</output> <span id="dialWord">people</span> this week. Who&nbsp;first?</h1>
+    <p>Each pale window is someone who has helped your animals before. Drag to choose how many you have time for, and PawBack turns on the lights of the ones to start with.</p>
+    <input id="dial" type="range" min="1" max="30" value="10" aria-label="How many people you can write to this week">
     <div class="row">
-      <button id="sample" class="primary">Try a sample list</button>
-      <label class="button">Choose a CSV file<input id="file" type="file" accept=".csv,.tsv,.txt"></label>
+      <button id="sample" class="primary">Meet these donors</button>
+      <label class="button ghost">Use my own list<input id="file" type="file" accept=".csv,.tsv,.txt"></label>
     </div>
-    <p class="quiet">Your list stays on this device. Only a message you choose to open in WhatsApp leaves it. Once you start writing, this browser remembers who was on each list, who you thanked and who asked to stop (by phone, email or name). You can erase that at any time. The list needs three columns: name, date and amount. Phone, "last asked" and "opt out" are used if present.</p>
     <p id="error" role="alert"></p>
+  </div>
+  <div id="scene"><div id="tip" hidden></div></div>
+</header>
+
+<main>
+  <section id="app" hidden>
+    <div class="tabs" role="tablist" aria-label="PawBack">
+      <button role="tab" id="t-write" aria-controls="p-write">Write to people</button>
+      <button role="tab" id="t-thank" aria-controls="p-thank">Say thank you</button>
+      <button role="tab" id="t-check" aria-controls="p-check">See what came back</button>
+    </div>
+
+    <div role="tabpanel" id="p-write" aria-labelledby="t-write">
+      <section id="work" hidden>
+        <fieldset class="pets"><legend>Who needs help?</legend><div id="petPick"></div><select id="animal" hidden></select></fieldset>
+        <div class="controls">
+          <label>Messages this week <input id="count" type="number" min="1" max="500" value="10"></label>
+          <label>Language <select id="lang"><option value="en">English</option><option value="ms">Bahasa Melayu</option></select></label>
+          <label class="check"><input id="compare" type="checkbox"> <span>Choose 1 in 5 at random, to test whether the ranking works. These will probably raise a little less.</span></label>
+        </div>
+        <p id="planNote" class="quiet"></p>
+        <div class="split">
+          <div>
+            <h2 id="listTitle"></h2>
+            <ol id="list"></ol>
+            <div class="row"><button id="export">Save this list as CSV</button><button id="next">Start a new list</button></div>
+            <details id="heldBox"><summary></summary><ul id="held"></ul></details>
+            <div id="summary" class="quiet" aria-live="polite"></div>
+          </div>
+          <aside id="detail"></aside>
+        </div>
+      </section>
+      <section id="give" hidden></section>
+    </div>
+
+    <div role="tabpanel" id="p-thank" aria-labelledby="t-thank" hidden>
+      <section id="thanks" hidden>
+        <h2>They gave. Tell them what happened next.</h2>
+        <p>These people gave in the last 60 days, so PawBack won't ask them for more. Send thanks and news instead.</p>
+        <div class="split">
+          <div>
+            <label for="news">Your news about <span id="newsAnimal"></span>, in the language you are writing in</label>
+            <textarea id="news" maxlength="240" placeholder="For example: she had her second X-ray today and is eating again."></textarea>
+            <p class="quiet">Write only what has really happened. Leave it empty to send thanks alone.</p>
+            <h3 id="thankTitle"></h3><ol id="thankList"></ol>
+          </div>
+          <div class="side"><h3>What the first person will read</h3><p id="thankPreview" class="bubble"></p>
+            <h3>A picture to share</h3><canvas id="card" width="1080" height="1080" role="img"></canvas><button id="saveCard">Save picture</button><p id="cardNote" class="quiet"></p></div>
+        </div>
+      </section>
+    </div>
+
+    <div role="tabpanel" id="p-check" aria-labelledby="t-check" hidden>
+      <section id="results" hidden>
+        <h2>What came back</h2>
+        <div id="resultsBody" aria-live="polite"></div>
+        <div class="row">
+          <button id="jump" class="primary">Jump 31 days ahead with made-up gifts</button>
+          <button id="share">Save totals to share</button>
+          <button id="erase">Erase these records</button>
+        </div>
+        <p id="shareNote" class="quiet">The totals file holds only counts and amounts: no names, contacts or dates.</p>
+      </section>
+      <section id="noResults"><h2>What came back</h2><p>Nothing yet. Copy a message to start your list. A month later, add your new gift file here and PawBack will match the gifts for you.</p></section>
+      <section id="replay" hidden>
+        <h2>Would it have helped you before?</h2>
+        <p>Hide the last six months of your own list, rank people on what came before, and see what each ranking's top fifth went on to give.</p>
+        <button id="runReplay">Replay my past gifts</button>
+        <div id="replayBody" aria-live="polite"></div>
+      </section>
+    </div>
   </section>
 
-  <section id="work" hidden>
-    <div id="summary" aria-live="polite"></div>
-    <div class="controls">
-      <label>Messages I can send this week <input id="count" type="number" min="1" max="500" value="10"></label>
-      <label>Animal to write about <select id="animal"></select></label>
-      <label>Language <select id="lang"><option value="en">English</option><option value="ms">Bahasa Melayu</option></select></label>
+  <section id="evidence">
+    <div class="evtext">
+      <h2>Does the order matter? Try it on 96,367 real donors.</h2>
+      <p>They all got the same letter from a US charity in 1997, so we know what each one gave. Drag to choose how many you would have written to.</p>
+      <label for="share-dial">Write to <output id="shareN" for="share-dial">20%</output> of them</label>
+      <input id="share-dial" type="range" min="1" max="20" value="4">
+      <div id="evBars"></div>
+      <p id="evSays" aria-live="polite"></p>
     </div>
-    <label class="check"><input id="compare" type="checkbox"> <span>Help check that the ranking works: choose 1 in 5 people at random. Those messages will probably raise a little less.</span></label>
-    <p id="planNote" class="quiet"></p>
-    <div class="split">
-      <div>
-        <h2 id="listTitle"></h2>
-        <ol id="list"></ol>
-        <div class="row"><button id="export">Save this list as CSV</button><button id="next">Start a new list</button></div>
-        <details id="heldBox"><summary></summary><ul id="held"></ul></details>
-      </div>
-      <aside id="detail" aria-live="polite"></aside>
-    </div>
-  </section>
-
-  <section id="give" hidden></section>
-
-  <section id="thanks" hidden>
-    <h2>Thank people who gave recently</h2>
-    <p>These people are resting from requests. Send thanks and news instead, with no ask for money.</p>
-    <label for="news">Your news about <span id="newsAnimal"></span>, in the language you are writing in</label>
-    <textarea id="news" maxlength="240"></textarea>
-    <p class="quiet">Write only what has really happened. Leave it empty to send thanks alone.</p>
-    <div class="split">
-      <div><h3 id="thankTitle"></h3><ol id="thankList"></ol><p id="thankPreview" class="preview"></p></div>
-      <div><h3>A picture to share</h3><canvas id="card" width="1080" height="1080" role="img"></canvas><button id="saveCard">Save picture</button><p id="cardNote" class="quiet"></p></div>
-    </div>
-  </section>
-
-  <section id="replay" hidden>
-    <h2>Would it have helped you before?</h2>
-    <p>Hide the last six months of your own list, rank people on what came before, and see what each ranking's top fifth went on to give.</p>
-    <button id="runReplay">Replay my past gifts</button>
-    <div id="replayBody" aria-live="polite"></div>
-  </section>
-
-  <section id="results" hidden>
-    <h2>What came back</h2>
-    <div id="resultsBody" aria-live="polite"></div>
-    <div class="row">
-      <button id="jump">Jump 31 days ahead with made-up gifts</button>
-      <button id="share">Save totals to share</button>
-      <button id="erase">Erase these records</button>
-    </div>
-    <p id="shareNote" class="quiet">The totals file holds only counts and amounts: no names, contacts or dates.</p>
-  </section>
-
-  <section id="pool">
-    <h2>Combine results from many shelters</h2>
-    <p>One shelter writes to too few people to know whether the ranking helps. Add the totals files from several shelters to find out.</p>
-    <div class="row">
-      <label class="button">Choose totals files<input id="totals" type="file" accept=".json" multiple></label>
-      <button id="poolSample">Try 300 made-up shelters</button>
-    </div>
-    <div id="poolBody" aria-live="polite"></div>
+    <div id="evChart"></div>
   </section>
 
   <section id="about">
-    <h2>What the ranking is based on</h2>
-    <p>The model was fitted on 95,412 past donors to a US charity and checked on 96,367 others. Contacting the top fifth raised $238 per 1,000 donors on file, against $223 for a simple ranking by how recently, how often and how much people gave. The likely gain is between 1% and 12%.</p>
-    <p>The gain comes from larger gifts, not from more people giving. People who give small amounts are rarely picked, so thank them and write to them when you have time.</p>
-    <p>Those letters were sent by post in 1997, mostly to people who had not given for a year or more. The order is a starting point for Malaysian donors, not a proven result. Writing to everyone would still raise the most; this helps when you only have time for some.</p>
+    <h2>What this can and can't tell you</h2>
+    <dl class="facts">
+      <div><dt>It finds larger gifts, not more givers</dt><dd>People who give small amounts are rarely picked, so thank them and write to them when you have time.</dd></div>
+      <div><dt>The gain is modest</dt><dd>About 7% over a careful spreadsheet sort when writing to one in five. It is likely between 1% and 12%.</dd></div>
+      <div><dt>It hasn't been proven in Malaysia</dt><dd>Those were posted letters, mostly to people who had not given for a year or more. Writing to everyone would still raise the most.</dd></div>
+      <div><dt>Your list stays with you</dt><dd>It never leaves this device unless you open a message in WhatsApp. This browser remembers who was on each list, who you thanked and who asked to stop, by phone, email or name. You can erase that at any time.</dd></div>
+    </dl>
+    <details><summary>What your own list needs</summary><p>A CSV file with three columns: name, date and amount. Phone, "last asked" and "opt out" are used if they are there. The model was fitted on 95,412 other donors to the same US charity.</p></details>
+  </section>
+
+  <section id="pool">
+    <h2>For PetFinder: one shelter can't prove this, but many can</h2>
+    <p>Each shelter can save its totals with no names in them. Add those files here to see whether picked people really gave more than people chosen at random.</p>
+    <div class="row">
+      <button id="poolSample">Try 300 made-up shelters</button>
+      <label class="button">Choose totals files<input id="totals" type="file" accept=".json" multiple></label>
+    </div>
+    <div id="poolBody" aria-live="polite"></div>
   </section>
 </main>
 <script src="model.js"></script>
@@ -99,6 +134,10 @@
 <script src="thanks.js"></script>
 <script src="replay.js"></script>
 <script src="sample.js"></script>
+<script src="evidence-data.js"></script>
+<script src="art.js"></script>
+<script src="scene.js"></script>
+<script src="evidence.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
