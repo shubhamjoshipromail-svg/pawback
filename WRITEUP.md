@@ -65,7 +65,7 @@ The ranking is a few numbers in a web page, so it runs on the visitor's own devi
 | For 1,000 active shelter users a month | |
 |---|---|
 | Page size, compressed | about 80 KB |
-| Data served at 20 visits each | about 0.4 GB |
+| Data served at 20 visits each | about 1.6 GB at most |
 | Free hosting allowance | 100 GB a month (GitHub Pages, soft limit); static files are free and unlimited on Cloudflare Pages |
 | **Hosting and AI cost** | **RM0** |
 

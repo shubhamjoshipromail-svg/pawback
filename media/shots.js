@@ -26,7 +26,6 @@ const srv = http.createServer((q, s) => { const p = path.join(root, new URL(q.ur
     await run(click("t-write") + click("export") + click("t-check") + click("runReplay")); await run(click("jump") + click("runReplay")); await sleep(900); await top("#app", 0); await snap("5-results.png");
     await top("#evidence", 0); await sleep(500); await snap("6-evidence.png");
     await run(click("poolSample")); await sleep(500); await top("#about", 0); await snap("7-pool.png");
-    await go("/web/index.html", 1470, 660); await sleep(1600); await snap("10-laptop.png");
     await go("/web/index.html", 390, 844); await sleep(1600); await snap("8-phone.png");
     await run(click("sample")); await sleep(900); await top("#petPick", 60); await snap("9-phone-list.png"); await run("if (document.documentElement.scrollWidth > innerWidth) throw new Error('page is wider than the phone: ' + document.documentElement.scrollWidth)");
     if (errors.length) { console.error(errors); process.exitCode = 1; } ws.close();
